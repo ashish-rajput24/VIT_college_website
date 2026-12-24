@@ -1,103 +1,295 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Shop 1 - VIT Canteen</title>
-<link rel="stylesheet" href="../styl.css">
+    <title>Chatkor Chat Bhandar - VIT Canteen</title>
+    <link rel="stylesheet" href="../styl.css">
 </head>
 
-<body>
+<body data-shop="Chatkor Chat Bhandar">
 
-    <!-- Header -->
+    <!-- HEADER -->
     <header>
-
         <div class="logo">
-            <h1>VIT Canteen</h1>
+            <a href="../index.html">
+                <h1>VIT Canteen</h1>
+            </a>
         </div>
 
         <div class="user-actions">
-            <button onclick="location.href='../index.html'">
-                Home
-            </button>
-
-            <button id="cart-btn">
-                Cart (0)
-            </button>
+            <a href="../index.html" class="nav-btn home-btn">Home</a>
+            <button id="login-btn" type="button">Login</button>
+            <button id="cart-btn" type="button">Cart (0)</button>
         </div>
-
     </header>
-
 
     <main>
 
-        <!-- Shop Heading -->
-        <section id="home">
-
-            <h2>Welcome to Shop 1</h2>
-
-            <p>Explore our delicious food menu.</p>
-
+        <!-- SHOP HERO -->
+        <section class="shop-hero">
+            <div class="shop-hero-inner">
+                <img
+                    class="shop-hero-image"
+                    src="../images/Chatkor Chat Bhandar.jpeg"
+                    alt="Chatkor Chat Bhandar"
+                >
+                <div class="shop-hero-info">
+                    <div class="breadcrumb">
+                        <a href="../index.html">Home</a> &rsaquo; Shop 1 &rsaquo; Chatkor Chat Bhandar
+                    </div>
+                    <h2>Chatkor Chat Bhandar</h2>
+                    <p>Punyachi chav &mdash; fresh, hygienic and spicy authentic chaat, bhel, and puri specials.</p>
+                    <div class="shop-hero-badges">
+                        <span class="info-badge">Shop 1</span>
+                        <span class="info-badge">&#128222; 8180897272</span>
+                        <span class="info-badge">₹22 &amp; ₹44 Specials</span>
+                    </div>
+                    <div class="shop-hero-actions">
+                        <a href="#menu" class="btn-primary">Browse Menu</a>
+                        <a href="#menu-photo" class="btn-outline">View Menu Card Photo</a>
+                    </div>
+                </div>
+            </div>
         </section>
 
+        <!-- SHOP SWITCHER -->
+        <nav class="shop-switcher" aria-label="Switch shop">
+            <div class="shop-switcher-inner">
+                <span class="shop-switcher-label">Shops:</span>
+                <a href="shop1.html" class="switch-link active">Chatkor Chat</a>
+                <a href="shop2.html" class="switch-link">Fruit &amp; Fruity</a>
+                <a href="shop3.html" class="switch-link">Fruit &amp; Milkshakes</a>
+                <a href="shop4.html" class="switch-link">Mahajan Mess</a>
+                <a href="shop5.html" class="switch-link">Parth Restaurant</a>
+                <a href="shop6.html" class="switch-link">Value Xpress</a>
+            </div>
+        </nav>
 
-        <!-- Menu -->
+        <!-- FULL MENU -->
         <section id="menu">
-
-            <h2>Todays Menu</h2>
-
-            <div class="food-container">
-
-                <div class="food-card">
-
-                    <img src="../images/burger.jpg" alt="Burger">
-
-                    <h3>Veg Burger</h3>
-
-                    <p>Fresh and crispy burger</p>
-
-                    <span class="price">₹50</span>
-
-                    <button class="add-to-cart">
-                        Add to Cart
-                    </button>
-
+            <div class="menu-header">
+                <h2>Chatkor Chat Bhandar Menu</h2>
+                <div class="menu-search-box">
+                    <input type="search" id="menu-search" placeholder="Search chaat items (e.g. bhel, puri)..." aria-label="Search menu items">
                 </div>
-
-
-                <div class="food-card">
-
-                    <img src="../images/sandwich.jpg" alt="Sandwich">
-
-                    <h3>Veg Sandwich</h3>
-
-                    <p>Fresh vegetable sandwich</p>
-
-                    <span class="price">₹40</span>
-
-                    <button class="add-to-cart">
-                        Add to Cart
-                    </button>
-
-                </div>
-
             </div>
 
+            <div class="category-tabs">
+                <button type="button" class="tab-btn active" data-filter="all">All (15)</button>
+                <button type="button" class="tab-btn" data-filter="special-22">₹22 Special (2)</button>
+                <button type="button" class="tab-btn" data-filter="special-44">₹44 Special (13)</button>
+            </div>
+
+            <!-- ₹22 SPECIAL -->
+            <div class="menu-category-block" data-category="special-22">
+                <h3 class="category-title">₹22 Special <span class="category-note">फक्त ₹22/-</span></h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card">
+                        <div class="item-info">
+                            <h4>Pani Puri</h4>
+                            <span class="item-sub">पाणी पुरी</span>
+                        </div>
+                        <div class="item-action">
+                            <span class="item-price">₹22</span>
+                            <button type="button" class="add-to-cart" data-name="Pani Puri" data-price="22">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card">
+                        <div class="item-info">
+                            <h4>Kacchi Dabeli</h4>
+                            <span class="item-sub">कच्ची दाबेली</span>
+                        </div>
+                        <div class="item-action">
+                            <span class="item-price">₹22</span>
+                            <button type="button" class="add-to-cart" data-name="Kacchi Dabeli" data-price="22">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ₹44 SPECIAL -->
+            <div class="menu-category-block" data-category="special-44">
+                <h3 class="category-title">₹44 Special <span class="category-note">फक्त ₹44/-</span></h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card">
+                        <div class="item-info">
+                            <h4>Oli Bhel</h4>
+                            <span class="item-sub">ओली भेळ</span>
+                        </div>
+                        <div class="item-action">
+                            <span class="item-price">₹44</span>
+                            <button type="button" class="add-to-cart" data-name="Oli Bhel" data-price="44">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card">
+                        <div class="item-info">
+                            <h4>Dry Bhel</h4>
+                            <span class="item-sub">ड्राय भेळ</span>
+                        </div>
+                        <div class="item-action">
+                            <span class="item-price">₹44</span>
+                            <button type="button" class="add-to-cart" data-name="Dry Bhel" data-price="44">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card">
+                        <div class="item-info">
+                            <h4>Mumbai Bhel</h4>
+                            <span class="item-sub">मुंबई भेळ</span>
+                        </div>
+                        <div class="item-action">
+                            <span class="item-price">₹44</span>
+                            <button type="button" class="add-to-cart" data-name="Mumbai Bhel" data-price="44">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card">
+                        <div class="item-info">
+                            <h4>Dahi Bhel</h4>
+                            <span class="item-sub">दही भेळ</span>
+                        </div>
+                        <div class="item-action">
+                            <span class="item-price">₹44</span>
+                            <button type="button" class="add-to-cart" data-name="Dahi Bhel" data-price="44">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card">
+                        <div class="item-info">
+                            <h4>Chatkor Special Bhel</h4>
+                            <span class="item-sub">चटकोर स्पेशल भेळ</span>
+                        </div>
+                        <div class="item-action">
+                            <span class="item-price">₹44</span>
+                            <button type="button" class="add-to-cart" data-name="Chatkor Special Bhel" data-price="44">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card">
+                        <div class="item-info">
+                            <h4>S.P.D.P.</h4>
+                            <span class="item-sub">एस. पी. डी. पी.</span>
+                        </div>
+                        <div class="item-action">
+                            <span class="item-price">₹44</span>
+                            <button type="button" class="add-to-cart" data-name="S.P.D.P." data-price="44">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card">
+                        <div class="item-info">
+                            <h4>Mumbai Shevpuri</h4>
+                            <span class="item-sub">मुंबई शेवपुरी</span>
+                        </div>
+                        <div class="item-action">
+                            <span class="item-price">₹44</span>
+                            <button type="button" class="add-to-cart" data-name="Mumbai Shevpuri" data-price="44">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card">
+                        <div class="item-info">
+                            <h4>American Shevpuri</h4>
+                            <span class="item-sub">अमेरिकन शेवपुरी</span>
+                        </div>
+                        <div class="item-action">
+                            <span class="item-price">₹44</span>
+                            <button type="button" class="add-to-cart" data-name="American Shevpuri" data-price="44">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card">
+                        <div class="item-info">
+                            <h4>Ragda Puri</h4>
+                            <span class="item-sub">रगडा पुरी</span>
+                        </div>
+                        <div class="item-action">
+                            <span class="item-price">₹44</span>
+                            <button type="button" class="add-to-cart" data-name="Ragda Puri" data-price="44">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card">
+                        <div class="item-info">
+                            <h4>Aloo Tikki Chaat</h4>
+                            <span class="item-sub">आलू टिक्की चाट</span>
+                        </div>
+                        <div class="item-action">
+                            <span class="item-price">₹44</span>
+                            <button type="button" class="add-to-cart" data-name="Aloo Tikki Chaat" data-price="44">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card">
+                        <div class="item-info">
+                            <h4>Samosa Chaat</h4>
+                            <span class="item-sub">समोसा चाट</span>
+                        </div>
+                        <div class="item-action">
+                            <span class="item-price">₹44</span>
+                            <button type="button" class="add-to-cart" data-name="Samosa Chaat" data-price="44">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card">
+                        <div class="item-info">
+                            <h4>Masala Puri</h4>
+                            <span class="item-sub">मसाला पुरी</span>
+                        </div>
+                        <div class="item-action">
+                            <span class="item-price">₹44</span>
+                            <button type="button" class="add-to-cart" data-name="Masala Puri" data-price="44">+ Add</button>
+                        </div>
+                    </div>
+
+                    <div class="menu-item-card">
+                        <div class="item-info">
+                            <h4>Shev Batata Puri</h4>
+                            <span class="item-sub">शेव बटाटा पुरी</span>
+                        </div>
+                        <div class="item-action">
+                            <span class="item-price">₹44</span>
+                            <button type="button" class="add-to-cart" data-name="Shev Batata Puri" data-price="44">+ Add</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p id="no-items-msg" class="empty-state hidden">No menu items match your search.</p>
+        </section>
+
+        <!-- ORIGINAL MENU PHOTO -->
+        <section class="menu-photo-section" id="menu-photo">
+            <div class="menu-photo-inner">
+                <h2>Original Menu Card</h2>
+                <p>Click the menu photo below to view it full screen.</p>
+                <div class="menu-photo-grid">
+                    <div
+                        class="menu-photo-card"
+                        data-lightbox-src="../menu/Chatkor Chat Bhandar.jpeg"
+                        data-lightbox-caption="Chatkor Chat Bhandar - Full Menu"
+                    >
+                        <img src="../menu/Chatkor Chat Bhandar.jpeg" alt="Chatkor Chat Bhandar Menu Card">
+                        <div class="menu-photo-caption">Chatkor Chat Bhandar &mdash; Click to zoom</div>
+                    </div>
+                </div>
+            </div>
         </section>
 
     </main>
 
-
+    <!-- FOOTER -->
     <footer>
         <h3>VIT Canteen</h3>
         <p>College Canteen Online Ordering System</p>
+        <p class="footer-note">&copy; 2026 VIT Canteen. All rights reserved.</p>
     </footer>
 
-
     <script src="../script.js"></script>
-
 </body>
+
 </html>

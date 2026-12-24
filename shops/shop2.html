@@ -1,104 +1,376 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Shop 2 - VIT Canteen</title>
-
-   <link rel="stylesheet" href="../styl.css">
+    <title>Fruit &amp; Fruity Snacks Hub - VIT Canteen</title>
+    <link rel="stylesheet" href="../styl.css">
 </head>
 
-<body>
+<body data-shop="Fruit & Fruity Snacks Hub">
 
-    <!-- Header -->
+    <!-- HEADER -->
     <header>
-
         <div class="logo">
-            <h1>VIT Canteen</h1>
+            <a href="../index.html">
+                <h1>VIT Canteen</h1>
+            </a>
         </div>
 
         <div class="user-actions">
-            <button onclick="location.href='../index.html'">
-                Home
-            </button>
-
-            <button id="cart-btn">
-                Cart (0)
-            </button>
+            <a href="../index.html" class="nav-btn home-btn">Home</a>
+            <button id="login-btn" type="button">Login</button>
+            <button id="cart-btn" type="button">Cart (0)</button>
         </div>
-
     </header>
-
 
     <main>
 
-        <!-- Shop Heading -->
-        <section id="home">
-
-            <h2>Welcome to Shop 2</h2>
-
-            <p>Explore our delicious food menu.</p>
-
+        <!-- SHOP HERO -->
+        <section class="shop-hero">
+            <div class="shop-hero-inner">
+                <img
+                    class="shop-hero-image"
+                    src="../images/Fruit &amp; Fruity Snacks Hub.jpeg"
+                    alt="Fruit &amp; Fruity Snacks Hub"
+                >
+                <div class="shop-hero-info">
+                    <div class="breadcrumb">
+                        <a href="../index.html">Home</a> &rsaquo; Shop 2 &rsaquo; Fruit &amp; Fruity Snacks Hub
+                    </div>
+                    <h2>Fruit &amp; Fruity Snacks Hub</h2>
+                    <p>Fresh fruit juices, thick magic shakes, mocktails, Maggi, fries, parathas, and grilled sandwiches.</p>
+                    <div class="shop-hero-badges">
+                        <span class="info-badge">Shop 2</span>
+                        <span class="info-badge">&#128222; 8830441347</span>
+                        <span class="info-badge">Availability subject to stock &amp; seasonality</span>
+                    </div>
+                    <div class="shop-hero-actions">
+                        <a href="#menu" class="btn-primary">Browse Menu</a>
+                        <a href="#menu-photo" class="btn-outline">View Menu Card Photo</a>
+                    </div>
+                </div>
+            </div>
         </section>
 
+        <!-- SHOP SWITCHER -->
+        <nav class="shop-switcher" aria-label="Switch shop">
+            <div class="shop-switcher-inner">
+                <span class="shop-switcher-label">Shops:</span>
+                <a href="shop1.html" class="switch-link">Chatkor Chat</a>
+                <a href="shop2.html" class="switch-link active">Fruit &amp; Fruity</a>
+                <a href="shop3.html" class="switch-link">Fruit &amp; Milkshakes</a>
+                <a href="shop4.html" class="switch-link">Mahajan Mess</a>
+                <a href="shop5.html" class="switch-link">Parth Restaurant</a>
+                <a href="shop6.html" class="switch-link">Value Xpress</a>
+            </div>
+        </nav>
 
-        <!-- Menu -->
+        <!-- FULL MENU -->
         <section id="menu">
-
-            <h2>Our Menu</h2>
-
-            <div class="food-container">
-
-                <div class="food-card">
-
-                    <img src="../images/burger.jpg" alt="Burger">
-
-                    <h3>Veg Burger</h3>
-
-                    <p>Fresh and crispy burger</p>
-
-                    <span class="price">₹50</span>
-
-                    <button class="add-to-cart">
-                        Add to Cart
-                    </button>
-
+            <div class="menu-header">
+                <h2>Fruit &amp; Fruity Snacks Hub Menu</h2>
+                <div class="menu-search-box">
+                    <input type="search" id="menu-search" placeholder="Search juices, shakes, maggi, sandwich..." aria-label="Search menu items">
                 </div>
-
-
-                <div class="food-card">
-
-                    <img src="../images/sandwich.jpg" alt="Sandwich">
-
-                    <h3>Veg Sandwich</h3>
-
-                    <p>Fresh vegetable sandwich</p>
-
-                    <span class="price">₹40</span>
-
-                    <button class="add-to-cart">
-                        Add to Cart
-                    </button>
-
-                </div>
-
             </div>
 
+            <div class="category-tabs">
+                <button type="button" class="tab-btn active" data-filter="all">All</button>
+                <button type="button" class="tab-btn" data-filter="fruit-juice">Fruit Juice</button>
+                <button type="button" class="tab-btn" data-filter="thick-magic">Thick Magic</button>
+                <button type="button" class="tab-btn" data-filter="hot-beverage">Hot Beverages</button>
+                <button type="button" class="tab-btn" data-filter="milk-shakes">Milk Shakes</button>
+                <button type="button" class="tab-btn" data-filter="mocktail">Mocktails</button>
+                <button type="button" class="tab-btn" data-filter="cold-beverages">Cold Beverages</button>
+                <button type="button" class="tab-btn" data-filter="non-fruit-milk">Non-Fruit Milk</button>
+                <button type="button" class="tab-btn" data-filter="fruit-treat">Fruit Treat</button>
+                <button type="button" class="tab-btn" data-filter="quick-bites">Quick Bites</button>
+                <button type="button" class="tab-btn" data-filter="morning-special">Morning Special</button>
+                <button type="button" class="tab-btn" data-filter="fried-special">Fried Special</button>
+                <button type="button" class="tab-btn" data-filter="paratha">Paratha</button>
+                <button type="button" class="tab-btn" data-filter="maggi">Maggi Mania</button>
+                <button type="button" class="tab-btn" data-filter="chapati-rolls">Chapati Rolls</button>
+                <button type="button" class="tab-btn" data-filter="sandwich">Sandwiches</button>
+                <button type="button" class="tab-btn" data-filter="grilled-sandwich">Grilled Sandwiches</button>
+                <button type="button" class="tab-btn" data-filter="new-arrival">New Arrival</button>
+                <button type="button" class="tab-btn" data-filter="extras">Extras</button>
+            </div>
+
+            <!-- Fruit Juice -->
+            <div class="menu-category-block" data-category="fruit-juice">
+                <h3 class="category-title">Fruit Juice</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Watermelon Juice</h4></div><div class="item-action"><span class="item-price">₹40</span><button type="button" class="add-to-cart" data-name="Watermelon Juice" data-price="40">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Papaya Juice</h4></div><div class="item-action"><span class="item-price">₹40</span><button type="button" class="add-to-cart" data-name="Papaya Juice" data-price="40">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Muskmelon Juice</h4></div><div class="item-action"><span class="item-price">₹40</span><button type="button" class="add-to-cart" data-name="Muskmelon Juice" data-price="40">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Mosambi Juice</h4></div><div class="item-action"><span class="item-price">₹50</span><button type="button" class="add-to-cart" data-name="Mosambi Juice" data-price="50">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Pineapple Juice</h4></div><div class="item-action"><span class="item-price">₹50</span><button type="button" class="add-to-cart" data-name="Pineapple Juice" data-price="50">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Orange Juice</h4></div><div class="item-action"><span class="item-price">₹50</span><button type="button" class="add-to-cart" data-name="Orange Juice" data-price="50">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Mix Fruit Juice</h4></div><div class="item-action"><span class="item-price">₹50</span><button type="button" class="add-to-cart" data-name="Mix Fruit Juice" data-price="50">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Apple Juice</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Apple Juice" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Chickoo Juice</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Chickoo Juice" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Grape Juice</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Grape Juice" data-price="60">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- Thick Magic -->
+            <div class="menu-category-block" data-category="thick-magic">
+                <h3 class="category-title">Thick Magic</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Thick Coffee</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Thick Coffee" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Thick Chocolate</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Thick Chocolate" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Thick Pista</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Thick Pista" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Thick Badam</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Thick Badam" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Thick Mango</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Thick Mango" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Thick Pineapple</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Thick Pineapple" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Thick Strawberry</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Thick Strawberry" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Thick Sitaphal</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Thick Sitaphal" data-price="60">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- Hot Beverages -->
+            <div class="menu-category-block" data-category="hot-beverage">
+                <h3 class="category-title">Hot Beverages</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Special Tea</h4></div><div class="item-action"><span class="item-price">₹15</span><button type="button" class="add-to-cart" data-name="Special Tea" data-price="15">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Spl. Cutting Tea</h4></div><div class="item-action"><span class="item-price">₹10</span><button type="button" class="add-to-cart" data-name="Spl. Cutting Tea" data-price="10">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Green Tea</h4></div><div class="item-action"><span class="item-price">₹20</span><button type="button" class="add-to-cart" data-name="Green Tea" data-price="20">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Lemon Tea</h4></div><div class="item-action"><span class="item-price">₹20</span><button type="button" class="add-to-cart" data-name="Lemon Tea" data-price="20">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Black Tea</h4></div><div class="item-action"><span class="item-price">₹20</span><button type="button" class="add-to-cart" data-name="Black Tea" data-price="20">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Bru Coffee</h4></div><div class="item-action"><span class="item-price">₹25</span><button type="button" class="add-to-cart" data-name="Bru Coffee" data-price="25">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Cutting Coffee</h4></div><div class="item-action"><span class="item-price">₹12</span><button type="button" class="add-to-cart" data-name="Cutting Coffee" data-price="12">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Hot Chocolate</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Hot Chocolate" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Hot Bournvita</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Hot Bournvita" data-price="45">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- Fruit Milk Shakes -->
+            <div class="menu-category-block" data-category="milk-shakes">
+                <h3 class="category-title">Fruit Milk Shakes</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Banana Shake</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Banana Shake" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Papaya Shake</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Papaya Shake" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Muskmelon Shake</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Muskmelon Shake" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Pineapple Shake</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Pineapple Shake" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Strawberry Shake</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Strawberry Shake" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Mango Shake</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Mango Shake" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Mix Fruit Shake</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Mix Fruit Shake" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Chickoo Shake</h4></div><div class="item-action"><span class="item-price">₹65</span><button type="button" class="add-to-cart" data-name="Chickoo Shake" data-price="65">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Apple Shake</h4></div><div class="item-action"><span class="item-price">₹65</span><button type="button" class="add-to-cart" data-name="Apple Shake" data-price="65">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Sitaphal Shake</h4></div><div class="item-action"><span class="item-price">₹65</span><button type="button" class="add-to-cart" data-name="Sitaphal Shake" data-price="65">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- Mocktails -->
+            <div class="menu-category-block" data-category="mocktail">
+                <h3 class="category-title">Mocktail <span class="category-note">*With Soda ₹10 Extra</span></h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Blue Curacao</h4></div><div class="item-action"><span class="item-price">₹30</span><button type="button" class="add-to-cart" data-name="Blue Curacao" data-price="30">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Pina Colada</h4></div><div class="item-action"><span class="item-price">₹30</span><button type="button" class="add-to-cart" data-name="Pina Colada" data-price="30">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Mojito</h4></div><div class="item-action"><span class="item-price">₹30</span><button type="button" class="add-to-cart" data-name="Mojito" data-price="30">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Mint Watermelon</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Mint Watermelon" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Sweet Lime</h4></div><div class="item-action"><span class="item-price">₹30</span><button type="button" class="add-to-cart" data-name="Sweet Lime" data-price="30">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- Refreshing Cold Beverages -->
+            <div class="menu-category-block" data-category="cold-beverages">
+                <h3 class="category-title">Refreshing Cold Beverages</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Lemon Juice</h4></div><div class="item-action"><span class="item-price">₹25</span><button type="button" class="add-to-cart" data-name="Lemon Juice" data-price="25">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Awala Juice</h4></div><div class="item-action"><span class="item-price">₹25</span><button type="button" class="add-to-cart" data-name="Awala Juice" data-price="25">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Kokum Juice</h4></div><div class="item-action"><span class="item-price">₹25</span><button type="button" class="add-to-cart" data-name="Kokum Juice" data-price="25">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Kairi Panhe</h4></div><div class="item-action"><span class="item-price">₹25</span><button type="button" class="add-to-cart" data-name="Kairi Panhe" data-price="25">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Jal Jeera</h4></div><div class="item-action"><span class="item-price">₹25</span><button type="button" class="add-to-cart" data-name="Jal Jeera" data-price="25">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Peach Ice Tea</h4></div><div class="item-action"><span class="item-price">₹40</span><button type="button" class="add-to-cart" data-name="Peach Ice Tea" data-price="40">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Lemon Ice Tea</h4></div><div class="item-action"><span class="item-price">₹40</span><button type="button" class="add-to-cart" data-name="Lemon Ice Tea" data-price="40">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- Non Fruit Milk Base -->
+            <div class="menu-category-block" data-category="non-fruit-milk">
+                <h3 class="category-title">Non Fruit Milk Base</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Rose Shake</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Rose Shake" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Bournvita Shake</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Bournvita Shake" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Thandai Shake</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Thandai Shake" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Cold Coffee</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Cold Coffee" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Lassi</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Lassi" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Masala Chaas</h4></div><div class="item-action"><span class="item-price">₹25</span><button type="button" class="add-to-cart" data-name="Masala Chaas" data-price="25">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- Fruit Treat -->
+            <div class="menu-category-block" data-category="fruit-treat">
+                <h3 class="category-title">Fruit Treat</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Cut Fruit Dish</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Cut Fruit Dish" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Fruit Custard</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Fruit Custard" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Fruit &amp; Cream</h4></div><div class="item-action"><span class="item-price">₹75</span><button type="button" class="add-to-cart" data-name="Fruit & Cream" data-price="75">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- Quick Bites -->
+            <div class="menu-category-block" data-category="quick-bites">
+                <h3 class="category-title">Quick Bites</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Regular Shev Pav</h4></div><div class="item-action"><span class="item-price">₹30</span><button type="button" class="add-to-cart" data-name="Regular Shev Pav" data-price="30">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Mayo Shev Pav</h4></div><div class="item-action"><span class="item-price">₹35</span><button type="button" class="add-to-cart" data-name="Mayo Shev Pav" data-price="35">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Schezwan Shev Pav</h4></div><div class="item-action"><span class="item-price">₹35</span><button type="button" class="add-to-cart" data-name="Schezwan Shev Pav" data-price="35">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Cheese Shev Pav</h4></div><div class="item-action"><span class="item-price">₹50</span><button type="button" class="add-to-cart" data-name="Cheese Shev Pav" data-price="50">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Bread Spring Roll</h4></div><div class="item-action"><span class="item-price">₹50</span><button type="button" class="add-to-cart" data-name="Bread Spring Roll" data-price="50">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Veg Burger</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Veg Burger" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Veg Cheese Burger</h4></div><div class="item-action"><span class="item-price">₹75</span><button type="button" class="add-to-cart" data-name="Veg Cheese Burger" data-price="75">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- Morning Special -->
+            <div class="menu-category-block" data-category="morning-special">
+                <h3 class="category-title">Morning Special</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Poha</h4></div><div class="item-action"><span class="item-price">₹25</span><button type="button" class="add-to-cart" data-name="Poha" data-price="25">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Shabudana Khichadi</h4></div><div class="item-action"><span class="item-price">₹40</span><button type="button" class="add-to-cart" data-name="Shabudana Khichadi" data-price="40">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Healthy Sprout Chat</h4></div><div class="item-action"><span class="item-price">₹40</span><button type="button" class="add-to-cart" data-name="Healthy Sprout Chat" data-price="40">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Sweet Corn Chat</h4></div><div class="item-action"><span class="item-price">₹40</span><button type="button" class="add-to-cart" data-name="Sweet Corn Chat" data-price="40">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Sweet Corn Soup</h4></div><div class="item-action"><span class="item-price">₹40</span><button type="button" class="add-to-cart" data-name="Sweet Corn Soup" data-price="40">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Tomato Soup</h4></div><div class="item-action"><span class="item-price">₹40</span><button type="button" class="add-to-cart" data-name="Tomato Soup" data-price="40">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- Fried Special -->
+            <div class="menu-category-block" data-category="fried-special">
+                <h3 class="category-title">Fried Special</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Salted French Fries</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Salted French Fries" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Masala French Fries</h4></div><div class="item-action"><span class="item-price">₹70</span><button type="button" class="add-to-cart" data-name="Masala French Fries" data-price="70">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Peri Peri French Fries</h4></div><div class="item-action"><span class="item-price">₹80</span><button type="button" class="add-to-cart" data-name="Peri Peri French Fries" data-price="80">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Cheese Peri Peri Fries</h4></div><div class="item-action"><span class="item-price">₹90</span><button type="button" class="add-to-cart" data-name="Cheese Peri Peri Fries" data-price="90">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Cheese Corn Nuggets</h4></div><div class="item-action"><span class="item-price">₹80</span><button type="button" class="add-to-cart" data-name="Cheese Corn Nuggets" data-price="80">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Classic Cheese Ball</h4></div><div class="item-action"><span class="item-price">₹80</span><button type="button" class="add-to-cart" data-name="Classic Cheese Ball" data-price="80">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- Paratha -->
+            <div class="menu-category-block" data-category="paratha">
+                <h3 class="category-title">Paratha</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Alu Paratha</h4></div><div class="item-action"><span class="item-price">₹50</span><button type="button" class="add-to-cart" data-name="Alu Paratha" data-price="50">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Alu Methi Paratha</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Alu Methi Paratha" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Alu Cheese Paratha</h4></div><div class="item-action"><span class="item-price">₹65</span><button type="button" class="add-to-cart" data-name="Alu Cheese Paratha" data-price="65">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Onion Paratha</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Onion Paratha" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Paneer Paratha</h4></div><div class="item-action"><span class="item-price">₹70</span><button type="button" class="add-to-cart" data-name="Paneer Paratha" data-price="70">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Cheese Capsicum Paratha</h4></div><div class="item-action"><span class="item-price">₹70</span><button type="button" class="add-to-cart" data-name="Cheese Capsicum Paratha" data-price="70">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- Maggi Mania -->
+            <div class="menu-category-block" data-category="maggi">
+                <h3 class="category-title">Maggi Mania</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Masala Maggi</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Masala Maggi" data-price="45">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Schezwan Maggi</h4></div><div class="item-action"><span class="item-price">₹55</span><button type="button" class="add-to-cart" data-name="Schezwan Maggi" data-price="55">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Corn Maggi</h4></div><div class="item-action"><span class="item-price">₹55</span><button type="button" class="add-to-cart" data-name="Corn Maggi" data-price="55">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Peri Peri Maggi</h4></div><div class="item-action"><span class="item-price">₹55</span><button type="button" class="add-to-cart" data-name="Peri Peri Maggi" data-price="55">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Vegetable Maggi</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Vegetable Maggi" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Cheese Maggi</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Cheese Maggi" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Peri Peri Cheese Maggi</h4></div><div class="item-action"><span class="item-price">₹70</span><button type="button" class="add-to-cart" data-name="Peri Peri Cheese Maggi" data-price="70">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- Chapati Rolls -->
+            <div class="menu-category-block" data-category="chapati-rolls">
+                <h3 class="category-title">Chapati Rolls</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Veg Chapati</h4></div><div class="item-action"><span class="item-price">₹40</span><button type="button" class="add-to-cart" data-name="Veg Chapati Roll" data-price="40">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Veg Cheese Chapati</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Veg Cheese Chapati Roll" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Veg Paneer Chapati</h4></div><div class="item-action"><span class="item-price">₹70</span><button type="button" class="add-to-cart" data-name="Veg Paneer Chapati Roll" data-price="70">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- Sandwich -->
+            <div class="menu-category-block" data-category="sandwich">
+                <h3 class="category-title">Sandwich</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Bread Butter</h4></div><div class="item-action"><span class="item-price">₹25</span><button type="button" class="add-to-cart" data-name="Bread Butter" data-price="25">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Mayo Bread</h4></div><div class="item-action"><span class="item-price">₹25</span><button type="button" class="add-to-cart" data-name="Mayo Bread" data-price="25">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Jam Bread</h4></div><div class="item-action"><span class="item-price">₹30</span><button type="button" class="add-to-cart" data-name="Jam Bread" data-price="30">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Veg Sandwich</h4></div><div class="item-action"><span class="item-price">₹35</span><button type="button" class="add-to-cart" data-name="Veg Sandwich" data-price="35">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Veg Cheese Sandwich</h4></div><div class="item-action"><span class="item-price">₹45</span><button type="button" class="add-to-cart" data-name="Veg Cheese Sandwich" data-price="45">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- Grilled Sandwich -->
+            <div class="menu-category-block" data-category="grilled-sandwich">
+                <h3 class="category-title">Grilled Sandwich</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Bread Butter Toast</h4></div><div class="item-action"><span class="item-price">₹40</span><button type="button" class="add-to-cart" data-name="Bread Butter Toast" data-price="40">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Veg Grill</h4></div><div class="item-action"><span class="item-price">₹50</span><button type="button" class="add-to-cart" data-name="Veg Grill" data-price="50">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Veg Mayo Grill</h4></div><div class="item-action"><span class="item-price">₹55</span><button type="button" class="add-to-cart" data-name="Veg Mayo Grill" data-price="55">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Veg Cheese Grill</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Veg Cheese Grill" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Cheese Toast</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Cheese Toast" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Bombay Masala Toast</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Bombay Masala Toast" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Cheese Chilli Toast</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Cheese Chilli Toast" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Cheese Garlic Toast</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Cheese Garlic Toast" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Cheese Corn Grill</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Cheese Corn Grill" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Veg Club Grill</h4></div><div class="item-action"><span class="item-price">₹65</span><button type="button" class="add-to-cart" data-name="Veg Club Grill" data-price="65">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Veg Cheese Corn Grill</h4></div><div class="item-action"><span class="item-price">₹65</span><button type="button" class="add-to-cart" data-name="Veg Cheese Corn Grill" data-price="65">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Cheese Capsicum Grill</h4></div><div class="item-action"><span class="item-price">₹65</span><button type="button" class="add-to-cart" data-name="Cheese Capsicum Grill" data-price="65">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Veg Paneer Grill</h4></div><div class="item-action"><span class="item-price">₹65</span><button type="button" class="add-to-cart" data-name="Veg Paneer Grill" data-price="65">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Chocolate Grill</h4></div><div class="item-action"><span class="item-price">₹65</span><button type="button" class="add-to-cart" data-name="Chocolate Grill" data-price="65">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- New Arrival -->
+            <div class="menu-category-block" data-category="new-arrival">
+                <h3 class="category-title">New Arrival</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Thick Kitkat Shake</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Thick Kitkat Shake" data-price="60">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Thick Oreo Shake</h4></div><div class="item-action"><span class="item-price">₹60</span><button type="button" class="add-to-cart" data-name="Thick Oreo Shake" data-price="60">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <!-- Extras -->
+            <div class="menu-category-block" data-category="extras">
+                <h3 class="category-title">Extras</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card"><div class="item-info"><h4>Extra Mayo</h4></div><div class="item-action"><span class="item-price">₹5</span><button type="button" class="add-to-cart" data-name="Extra Mayo" data-price="5">+ Add</button></div></div>
+                    <div class="menu-item-card"><div class="item-info"><h4>Extra Cheese</h4></div><div class="item-action"><span class="item-price">₹15</span><button type="button" class="add-to-cart" data-name="Extra Cheese" data-price="15">+ Add</button></div></div>
+                </div>
+            </div>
+
+            <p id="no-items-msg" class="empty-state hidden">No menu items match your search.</p>
+        </section>
+
+        <!-- ORIGINAL MENU PHOTO -->
+        <section class="menu-photo-section" id="menu-photo">
+            <div class="menu-photo-inner">
+                <h2>Original Menu Card</h2>
+                <p>Click the menu photo below to view it full screen.</p>
+                <div class="menu-photo-grid">
+                    <div
+                        class="menu-photo-card"
+                        data-lightbox-src="../menu/Fruit &amp; Fruity Snacks Hub.jpeg"
+                        data-lightbox-caption="Fruit & Fruity Snacks Hub - Full Menu"
+                    >
+                        <img src="../menu/Fruit &amp; Fruity Snacks Hub.jpeg" alt="Fruit &amp; Fruity Snacks Hub Menu Card">
+                        <div class="menu-photo-caption">Fruit &amp; Fruity Snacks Hub &mdash; Click to zoom</div>
+                    </div>
+                </div>
+            </div>
         </section>
 
     </main>
 
-
+    <!-- FOOTER -->
     <footer>
         <h3>VIT Canteen</h3>
         <p>College Canteen Online Ordering System</p>
+        <p class="footer-note">&copy; 2026 VIT Canteen. All rights reserved.</p>
     </footer>
 
-
     <script src="../script.js"></script>
-
 </body>
+
 </html>
