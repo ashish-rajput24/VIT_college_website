@@ -1,0 +1,390 @@
+
+/* ============================
+   1. GLOBAL STYLES
+============================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f7f8fc;
+    color: #222;
+    line-height: 1.6;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+    border: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+/* ============================
+   2. HEADER
+============================ */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 7%;
+    background-color: white;
+
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo h1 {
+    color: #e85d04;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.user-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.user-actions button {
+    padding: 11px 22px;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+#login-btn {
+    background-color: white;
+    color: #e85d04;
+    border: 1px solid #e85d04;
+}
+
+#login-btn:hover {
+    background-color: #e85d04;
+    color: white;
+}
+
+#cart-btn {
+    background-color: #e85d04;
+    color: white;
+}
+
+#cart-btn:hover {
+    background-color: #c44b00;
+}
+
+
+/* ============================
+   3. HOME SECTION
+============================ */
+
+#home {
+    min-height: 350px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 60px 20px;
+
+    background: linear-gradient(
+        135deg,
+        #fff0e5,
+        #ffdbbd
+    );
+}
+
+#home h2 {
+    font-size: 42px;
+    color: #252525;
+    margin-bottom: 12px;
+}
+
+#home p {
+    font-size: 18px;
+    color: #666;
+}
+
+
+/* ============================
+   4. SHOP SECTION
+============================ */
+
+#categories {
+    padding: 65px 7%;
+    text-align: center;
+}
+
+#categories h2 {
+    font-size: 32px;
+    margin-bottom: 35px;
+    color: #252525;
+}
+
+.category-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.category-list button {
+    background-color: white;
+    color: #333;
+
+    padding: 35px 20px;
+
+    border-radius: 12px;
+
+    font-size: 21px;
+    font-weight: bold;
+
+    border: 1px solid #eee;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+
+    transition: 0.3s;
+}
+
+.category-list button:hover {
+    background-color: #e85d04;
+    color: white;
+
+    transform: translateY(-6px);
+
+    box-shadow: 0 8px 20px rgba(232,93,4,0.2);
+}
+
+
+/* ============================
+   5. SHOP MENU SECTION
+============================ */
+
+#menu {
+    padding: 60px 7%;
+    background-color: white;
+}
+
+#menu h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+
+/* Food grid */
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+
+    max-width: 1100px;
+    margin: auto;
+}
+
+
+/* Food card */
+
+.food-card {
+    background-color: white;
+
+    border-radius: 12px;
+    overflow: hidden;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+
+    transition: 0.3s;
+
+    padding-bottom: 20px;
+}
+
+.food-card:hover {
+    transform: translateY(-7px);
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.13);
+}
+
+
+/* Food image */
+
+.food-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+
+/* Food name */
+
+.food-card h3 {
+    font-size: 21px;
+    margin: 15px 18px 5px;
+}
+
+
+/* Food description */
+
+.food-card p {
+    color: #777;
+    font-size: 14px;
+    margin: 0 18px 10px;
+}
+
+
+/* Food price */
+
+.food-card .price {
+    display: block;
+
+    color: #e85d04;
+
+    font-size: 21px;
+    font-weight: bold;
+
+    margin: 10px 18px;
+}
+
+
+/* Add to cart button */
+
+.add-to-cart {
+    background-color: #e85d04;
+    color: white;
+
+    padding: 11px 20px;
+    margin: 5px 18px;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.add-to-cart:hover {
+    background-color: #c44b00;
+}
+
+
+/* ============================
+   6. FOOTER
+============================ */
+
+footer {
+    background-color: #222;
+    color: white;
+
+    text-align: center;
+
+    padding: 35px 20px;
+}
+
+footer h3 {
+    color: #ff7b24;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #ccc;
+    font-size: 14px;
+}
+
+
+/* ============================
+   7. RESPONSIVE DESIGN
+============================ */
+
+/* Tablets */
+
+@media (max-width: 900px) {
+
+    .category-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .food-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header {
+        padding: 18px 4%;
+    }
+
+    #home h2 {
+        font-size: 34px;
+    }
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo h1 {
+        font-size: 24px;
+    }
+
+    #home {
+        min-height: 280px;
+    }
+
+    #home h2 {
+        font-size: 28px;
+    }
+
+    #home p {
+        font-size: 15px;
+    }
+
+    #categories,
+    #menu {
+        padding: 40px 5%;
+    }
+
+    .category-list {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .category-list button {
+        padding: 22px;
+        font-size: 18px;
+    }
+
+    .food-container {
+        grid-template-columns: 1fr;
+    }
+
+    .food-card img {
+        height: 220px;
+    }
+}
