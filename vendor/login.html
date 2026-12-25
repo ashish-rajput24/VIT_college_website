@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Login - VIT Canteen</title>
+    <link rel="stylesheet" href="vendor.css">
+</head>
+
+<body class="auth-body">
+
+    <main class="auth-shell">
+        <!-- Brand Panel -->
+        <section class="auth-hero">
+            <div>
+                <div class="auth-brand">
+                    <span class="brand-mark">V</span>
+                    <div class="auth-brand-text">
+                        <strong>VIT Canteen</strong>
+                        <span>Vendor Portal</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 34px;">
+                    <h1>Manage your shop, live menu, and orders in one place.</h1>
+                    <p>Sign in with your assigned shopkeeper account to control availability, update prices, and track incoming pickup orders in real time.</p>
+                </div>
+
+                <ul class="auth-features">
+                    <li><span class="feat-dot">&#10003;</span> Real-time incoming order alerts</li>
+                    <li><span class="feat-dot">&#10003;</span> Instant menu, price &amp; image management</li>
+                    <li><span class="feat-dot">&#10003;</span> One-tap shop open / closed toggle</li>
+                    <li><span class="feat-dot">&#10003;</span> Protected by Supabase Row Level Security</li>
+                </ul>
+            </div>
+
+            <div class="auth-hero-footer">
+                <span>Need an account? Contact the canteen admin.</span>
+                <a href="../index.html">&larr; Customer Website</a>
+            </div>
+        </section>
+
+        <!-- Login Form Panel -->
+        <section class="auth-panel">
+            <h2>Vendor Sign In</h2>
+            <p class="auth-subtitle">Authorized shopkeepers only. Access is verified against your assigned shop in Supabase.</p>
+
+            <div id="login-alert" class="alert alert-error hidden" role="alert"></div>
+
+            <form id="vendor-login-form" novalidate>
+                <div class="form-group">
+                    <label for="vendor-email">Vendor Email</label>
+                    <input
+                        type="email"
+                        id="vendor-email"
+                        class="form-control"
+                        placeholder="shop@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="vendor-password">Password</label>
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="vendor-password"
+                            class="form-control"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                        <button type="button" class="password-toggle" id="toggle-password-btn">Show</button>
+                    </div>
+                </div>
+
+                <div class="auth-row">
+                    <span></span>
+                    <button type="button" class="link-btn" id="forgot-password-btn">Forgot password?</button>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">
+                    Sign In to Dashboard
+                </button>
+            </form>
+
+            <div class="auth-note">
+                <strong>Security notice:</strong> Vendor accounts are created and assigned exclusively by the VIT Canteen administrator. Customer and unassigned accounts are blocked from signing in here.
+            </div>
+        </section>
+    </main>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Supabase JS v2 SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        (function () {
+            "use strict";
+
+            const form = document.getElementById("vendor-login-form");
+            const emailInput = document.getElementById("vendor-email");
+            const passwordInput = document.getElementById("vendor-password");
+            const toggleBtn = document.getElementById("toggle-password-btn");
+            const forgotBtn = document.getElementById("forgot-password-btn");
+            const submitBtn = document.getElementById("login-submit-btn");
+            const alertBox = document.getElementById("login-alert");
+
+            function showAlert(message, type) {
+                alertBox.className = `alert alert-${type || "error"}`;
+                alertBox.textContent = message;
+                alertBox.classList.remove("hidden");
+            }
+
+            function hideAlert() {
+                alertBox.classList.add("hidden");
+                alertBox.textContent = "";
+            }
+
+            function setLoading(isLoading) {
+                submitBtn.disabled = isLoading;
+                emailInput.disabled = isLoading;
+                passwordInput.disabled = isLoading;
+                submitBtn.innerHTML = isLoading
+                    ? '<span class="spinner spinner-sm"></span> Verifying access...'
+                    : "Sign In to Dashboard";
+            }
+
+            // Show redirect message if redirected from dashboard
+            const params = new URLSearchParams(window.location.search);
+            const reason = params.get("reason");
+            if (reason) {
+                showAlert(reason, "info");
+            }
+
+            toggleBtn.addEventListener("click", () => {
+                const isHidden = passwordInput.type === "password";
+                passwordInput.type = isHidden ? "text" : "password";
+                toggleBtn.textContent = isHidden ? "Hide" : "Show";
+            });
+
+            forgotBtn.addEventListener("click", async () => {
+                hideAlert();
+                forgotBtn.disabled = true;
+                const result = await window.VITAuth.sendPasswordReset(emailInput.value);
+                forgotBtn.disabled = false;
+                showAlert(result.message, result.ok ? "success" : "error");
+            });
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                hideAlert();
+                setLoading(true);
+
+                const result = await window.VITAuth.signInVendor(emailInput.value, passwordInput.value);
+                if (!result.ok) {
+                    setLoading(false);
+                    showAlert(result.message, "error");
+                    return;
+                }
+
+                showAlert(`Welcome back! Opening ${result.shop.name}...`, "success");
+                window.location.replace("index.html");
+            });
+
+            // Auto-redirect if an authorized vendor session already exists
+            (async () => {
+                if (!window.vitSupabase) {
+                    showAlert("Supabase client could not load. Please check your internet connection.", "error");
+                    return;
+                }
+                const { data } = await window.vitSupabase.auth.getSession();
+                if (!data || !data.session) return;
+
+                setLoading(true);
+                const check = await window.VITAuth.verifyVendorAccess();
+                if (check.ok) {
+                    window.location.replace("index.html");
+                } else {
+                    await window.vitSupabase.auth.signOut();
+                    setLoading(false);
+                    if (check.code !== "unauthenticated") {
+                        showAlert(check.message, "error");
+                    }
+                }
+            })();
+        })();
+    </script>
+</body>
+
+</html>
