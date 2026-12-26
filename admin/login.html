@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - VIT Canteen</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="auth-body">
+
+    <main class="auth-shell">
+        <section class="auth-hero">
+            <div>
+                <div class="auth-brand">
+                    <span class="brand-mark">A</span>
+                    <div class="auth-brand-text">
+                        <strong>VIT Canteen</strong>
+                        <span>Admin Control Panel</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 34px;">
+                    <h1>Complete control over shops, vendors, menus, orders, and sales.</h1>
+                    <p>Sign in with an authorized administrator account. All actions are protected by Supabase Auth, PostgreSQL RLS, and server-verified Edge Functions.</p>
+                </div>
+
+                <ul class="auth-features">
+                    <li><span class="feat-dot">&#10003;</span> Manage all shops (create, edit, open/close, activate/deactivate)</li>
+                    <li><span class="feat-dot">&#10003;</span> Invite, assign, reassign, and revoke vendor accounts securely</li>
+                    <li><span class="feat-dot">&#10003;</span> Monitor live orders across every campus counter</li>
+                    <li><span class="feat-dot">&#10003;</span> Real-time sales, best-sellers, and customer reports</li>
+                </ul>
+            </div>
+
+            <div class="auth-hero-footer">
+                <span>Administrators only. No public signup.</span>
+                <a href="../index.html">&larr; Customer Website</a>
+            </div>
+        </section>
+
+        <section class="auth-panel">
+            <h2 id="auth-heading">Admin Sign In</h2>
+            <p class="auth-subtitle" id="auth-subtitle">Only users with the <code>admin</code> role can access this portal.</p>
+
+            <div id="login-alert" class="alert alert-error hidden" role="alert"></div>
+
+            <!-- Sign In Form -->
+            <form id="admin-login-form" novalidate>
+                <div class="form-group">
+                    <label for="admin-email">Admin Email</label>
+                    <input type="email" id="admin-email" class="form-control" placeholder="admin@example.com" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="admin-password" class="form-control" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" class="password-toggle" data-toggle-target="admin-password">Show</button>
+                    </div>
+                </div>
+
+                <div class="auth-row">
+                    <span></span>
+                    <button type="button" class="link-btn" id="forgot-password-btn">Forgot password?</button>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">Sign In to Admin Panel</button>
+            </form>
+
+            <!-- Request Reset Form -->
+            <form id="reset-request-form" class="hidden" novalidate>
+                <div class="form-group">
+                    <label for="reset-email">Admin Email</label>
+                    <input type="email" id="reset-email" class="form-control" placeholder="admin@example.com" autocomplete="email" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="reset-submit-btn">Send Password Reset Link</button>
+                <div class="auth-footer-link">
+                    <button type="button" class="link-btn" id="back-to-login-btn">&larr; Back to Sign In</button>
+                </div>
+            </form>
+
+            <!-- Set New Password (PASSWORD_RECOVERY) -->
+            <form id="new-password-form" class="hidden" novalidate>
+                <div class="form-group">
+                    <label for="new-password">New Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="new-password" class="form-control" placeholder="Minimum 8 characters" autocomplete="new-password" minlength="8" required>
+                        <button type="button" class="password-toggle" data-toggle-target="new-password">Show</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm New Password</label>
+                    <div class="password-wrap">
+                        <input type="password" id="confirm-password" class="form-control" placeholder="Re-enter password" autocomplete="new-password" minlength="8" required>
+                        <button type="button" class="password-toggle" data-toggle-target="confirm-password">Show</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" id="new-password-submit-btn">Save New Password</button>
+                <div class="auth-footer-link">
+                    <button type="button" class="link-btn" id="cancel-recovery-btn">Cancel</button>
+                </div>
+            </form>
+
+            <div id="recovery-success-actions" class="hidden">
+                <button type="button" class="btn btn-primary btn-block" id="continue-admin-btn">Continue to Admin Dashboard</button>
+            </div>
+
+            <div class="auth-note">
+                <strong>Security notice:</strong> Admin session storage is isolated from customer and vendor portals. Vendors and customers attempting to sign in here are blocked and signed out immediately.
+            </div>
+        </section>
+    </main>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        (function () {
+            "use strict";
+
+            const heading = document.getElementById("auth-heading");
+            const subtitle = document.getElementById("auth-subtitle");
+            const alertBox = document.getElementById("login-alert");
+
+            const loginForm = document.getElementById("admin-login-form");
+            const emailInput = document.getElementById("admin-email");
+            const passwordInput = document.getElementById("admin-password");
+            const loginSubmitBtn = document.getElementById("login-submit-btn");
+
+            const resetForm = document.getElementById("reset-request-form");
+            const resetEmailInput = document.getElementById("reset-email");
+            const resetSubmitBtn = document.getElementById("reset-submit-btn");
+
+            const newPwForm = document.getElementById("new-password-form");
+            const newPwInput = document.getElementById("new-password");
+            const confirmPwInput = document.getElementById("confirm-password");
+            const newPwSubmitBtn = document.getElementById("new-password-submit-btn");
+
+            const successActions = document.getElementById("recovery-success-actions");
+
+            const callbackState = window.VITAdminAuth.parseAuthCallbackParams();
+            let inRecoveryMode = callbackState.isRecovery;
+            let recoveryCompleted = false;
+
+            function showAlert(msg, type) {
+                alertBox.className = `alert alert-${type || "error"}`;
+                alertBox.textContent = msg;
+                alertBox.classList.remove("hidden");
+            }
+            function hideAlert() { alertBox.classList.add("hidden"); }
+
+            function setMode(mode) {
+                loginForm.classList.toggle("hidden", mode !== "login");
+                resetForm.classList.toggle("hidden", mode !== "reset");
+                newPwForm.classList.toggle("hidden", mode !== "recovery");
+                successActions.classList.toggle("hidden", mode !== "success");
+
+                if (mode === "login") {
+                    heading.textContent = "Admin Sign In";
+                    subtitle.innerHTML = 'Only users with the <code>admin</code> role can access this portal.';
+                } else if (mode === "reset") {
+                    heading.textContent = "Reset Password";
+                    subtitle.textContent = "Request a new single-use password reset link.";
+                } else if (mode === "recovery") {
+                    heading.textContent = "Set New Password";
+                    subtitle.textContent = "Enter a strong new password for your admin account.";
+                } else {
+                    heading.textContent = "Password Updated";
+                    subtitle.textContent = "Your password has been saved.";
+                }
+            }
+
+            document.querySelectorAll("[data-toggle-target]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const inp = document.getElementById(btn.dataset.toggleTarget);
+                    if (!inp) return;
+                    const hidden = inp.type === "password";
+                    inp.type = hidden ? "text" : "password";
+                    btn.textContent = hidden ? "Hide" : "Show";
+                });
+            });
+
+            document.getElementById("forgot-password-btn").addEventListener("click", () => {
+                hideAlert();
+                if (emailInput.value.trim()) resetEmailInput.value = emailInput.value.trim();
+                setMode("reset");
+                resetEmailInput.focus();
+            });
+
+            document.getElementById("back-to-login-btn").addEventListener("click", () => {
+                hideAlert();
+                setMode("login");
+            });
+
+            document.getElementById("cancel-recovery-btn").addEventListener("click", async () => {
+                inRecoveryMode = false;
+                if (window.vitAdminSupabase) await window.vitAdminSupabase.auth.signOut().catch(() => {});
+                window.VITAdminAuth.clearAuthUrlParams();
+                setMode("login");
+                showAlert("Password reset cancelled.", "info");
+            });
+
+            document.getElementById("continue-admin-btn").addEventListener("click", () => {
+                window.location.replace("index.html");
+            });
+
+            loginForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                hideAlert();
+                loginSubmitBtn.disabled = true;
+                loginSubmitBtn.textContent = "Verifying admin access...";
+
+                const res = await window.VITAdminAuth.signInAdmin(emailInput.value, passwordInput.value);
+                if (!res.ok) {
+                    loginSubmitBtn.disabled = false;
+                    loginSubmitBtn.textContent = "Sign In to Admin Panel";
+                    showAlert(res.message, "error");
+                    return;
+                }
+                window.location.replace("index.html");
+            });
+
+            resetForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                hideAlert();
+                resetSubmitBtn.disabled = true;
+                resetSubmitBtn.textContent = "Sending...";
+                const res = await window.VITAdminAuth.sendPasswordReset(resetEmailInput.value);
+                resetSubmitBtn.disabled = false;
+                resetSubmitBtn.textContent = "Send Password Reset Link";
+                showAlert(res.message, res.ok ? "success" : "error");
+            });
+
+            newPwForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                hideAlert();
+                const p1 = newPwInput.value;
+                const p2 = confirmPwInput.value;
+                if (p1.length < 8) { showAlert("Password must be at least 8 characters long.", "error"); return; }
+                if (p1 !== p2) { showAlert("Passwords do not match.", "error"); return; }
+
+                newPwSubmitBtn.disabled = true;
+                newPwSubmitBtn.textContent = "Saving...";
+                const res = await window.VITAdminAuth.updatePassword(p1);
+                newPwSubmitBtn.disabled = false;
+                newPwSubmitBtn.textContent = "Save New Password";
+                if (!res.ok) { showAlert(res.message, "error"); return; }
+
+                recoveryCompleted = true;
+                inRecoveryMode = false;
+                window.VITAdminAuth.clearAuthUrlParams();
+
+                const check = await window.VITAdminAuth.verifyAdminAccess();
+                if (check.ok) {
+                    setMode("success");
+                    showAlert("Password updated! Continue to Admin Dashboard.", "success");
+                } else {
+                    await window.vitAdminSupabase.auth.signOut().catch(() => {});
+                    setMode("login");
+                    showAlert(`Password updated. ${check.message}`, "info");
+                }
+            });
+
+            const reason = new URLSearchParams(window.location.search).get("reason");
+            if (callbackState.hasError) {
+                window.VITAdminAuth.clearAuthUrlParams();
+                setMode("reset");
+                showAlert(callbackState.friendlyError, "error");
+            } else if (reason && !inRecoveryMode) {
+                showAlert(reason, "info");
+            }
+
+            if (window.vitAdminSupabase) {
+                window.vitAdminSupabase.auth.onAuthStateChange((event) => {
+                    if (event === "PASSWORD_RECOVERY" && !recoveryCompleted) {
+                        inRecoveryMode = true;
+                        hideAlert();
+                        setMode("recovery");
+                        window.VITAdminAuth.clearAuthUrlParams();
+                    }
+                });
+            }
+
+            (async () => {
+                if (!window.vitAdminSupabase || callbackState.hasError) return;
+                const { data, error } = await window.vitAdminSupabase.auth.getSession();
+
+                if (inRecoveryMode) {
+                    if (error || !data?.session) {
+                        inRecoveryMode = false;
+                        window.VITAdminAuth.clearAuthUrlParams();
+                        setMode("reset");
+                        showAlert("This recovery link is invalid or expired. Request a new link below.", "error");
+                        return;
+                    }
+                    setMode("recovery");
+                    window.VITAdminAuth.clearAuthUrlParams();
+                    return;
+                }
+
+                if (!data?.session) return;
+                const check = await window.VITAdminAuth.verifyAdminAccess();
+                if (check.ok && !inRecoveryMode) {
+                    window.location.replace("index.html");
+                } else if (!inRecoveryMode) {
+                    await window.vitAdminSupabase.auth.signOut().catch(() => {});
+                    if (check.code !== "unauthenticated") showAlert(check.message, "error");
+                }
+            })();
+        })();
+    </script>
+</body>
+
+</html>

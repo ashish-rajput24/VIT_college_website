@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Menu - VIT Canteen</title>
+    <link rel="stylesheet" href="../styl.css">
+</head>
+
+<body data-page="shop" data-root="../">
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <a href="../index.html">
+                <h1>VIT Canteen</h1>
+            </a>
+        </div>
+
+        <div class="user-actions">
+            <a href="../index.html" class="nav-btn home-btn">Home</a>
+            <a href="../orders.html" class="nav-orders-link">My Orders</a>
+            <button id="login-btn" type="button">Login</button>
+            <button id="cart-btn" type="button">Cart (0)</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- SHOP HERO (populated dynamically from Supabase ?slug=...) -->
+        <section class="shop-hero" id="shop-hero">
+            <div class="shop-hero-inner">
+                <div class="shop-hero-info" style="grid-column: 1 / -1; text-align: center; padding: 20px 0;">
+                    <div class="breadcrumb">
+                        <a href="../index.html">Home</a> &rsaquo; Shop Menu
+                    </div>
+                    <h2>Loading Shop...</h2>
+                    <p>Fetching live shop details and menu from Supabase.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHOP SWITCHER (populated dynamically from Supabase) -->
+        <nav class="shop-switcher" aria-label="Switch shop">
+            <div class="shop-switcher-inner" id="shop-switcher-links">
+                <span class="shop-switcher-label">Shops:</span>
+            </div>
+        </nav>
+
+        <!-- FULL MENU (loaded dynamically from Supabase) -->
+        <section id="menu">
+            <div class="menu-header">
+                <h2 id="menu-heading">Menu</h2>
+                <div class="menu-search-box">
+                    <input type="search" id="menu-search" placeholder="Search dishes in this shop..." aria-label="Search menu items">
+                </div>
+            </div>
+
+            <div class="shop-notice-banner shop-notice-closed hidden" id="shop-closed-banner">
+                This shop is currently closed and not accepting orders right now. You can still browse the menu.
+            </div>
+
+            <div class="shop-notice-banner shop-notice-gst hidden" id="shop-gst-banner"></div>
+
+            <div class="category-tabs" id="category-tabs"></div>
+
+            <div id="menu-dynamic-mount">
+                <div class="empty-state">
+                    <div class="loading-spinner"></div>
+                    <p>Loading menu from Supabase...</p>
+                </div>
+            </div>
+
+            <p id="no-items-msg" class="empty-state hidden">No menu items match your search.</p>
+        </section>
+
+        <!-- ORIGINAL MENU PHOTO GALLERY (hidden automatically if none) -->
+        <section class="menu-photo-section" id="menu-photo">
+            <div class="menu-photo-inner">
+                <h2>Original Menu Card</h2>
+                <p>Click the menu photo below to view it full screen.</p>
+                <div class="menu-photo-grid" id="menu-photo-grid"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>VIT Canteen</h3>
+        <p>College Canteen Online Ordering System</p>
+        <p class="footer-note">&copy; 2026 VIT Canteen. All rights reserved. &bull; <a href="../vendor/login.html" style="text-decoration:underline; color:#ffb380;">Vendor Portal</a></p>
+    </footer>
+
+    <!-- Supabase JS v2 SDK & Customer Modules -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/config.js"></script>
+    <script src="../js/supabase-client.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/cart.js"></script>
+    <script src="../script.js"></script>
+</body>
+
+</html>

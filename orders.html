@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - VIT Canteen</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+
+<body data-page="orders" data-root="">
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <a href="index.html">
+                <h1>VIT Canteen</h1>
+            </a>
+        </div>
+
+        <nav class="header-nav" aria-label="Main navigation">
+            <a href="index.html#categories">Shops</a>
+            <a href="index.html#how-it-works">How It Works</a>
+        </nav>
+
+        <div class="user-actions">
+            <a href="orders.html" class="nav-orders-link active">My Orders</a>
+            <button id="login-btn" type="button">Login</button>
+            <button id="cart-btn" type="button">Cart (0)</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <section class="shop-hero" style="padding: 28px 7%;">
+            <div style="max-width: 1050px; margin: 0 auto;">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> &rsaquo; My Orders
+                </div>
+                <h2 style="font-size: 32px; color: #1f1f1f;">My Orders</h2>
+                <p style="color: #555; font-size: 15.5px;">Track your live pickup status and order history across all 6 shops.</p>
+            </div>
+        </section>
+
+        <section class="orders-page-section">
+            <!-- Signed Out State -->
+            <div id="orders-signed-out" class="empty-state hidden">
+                <p style="font-size: 38px; margin-bottom: 10px;">&#128274;</p>
+                <h3 style="margin-bottom: 6px;">Sign in to view your orders</h3>
+                <p style="margin-bottom: 18px;">Your order history and live pickup tokens are securely tied to your student account.</p>
+                <button type="button" class="btn-primary" id="orders-login-btn">Sign In / Sign Up</button>
+            </div>
+
+            <!-- Signed In State -->
+            <div id="orders-signed-in" class="hidden">
+                <div class="orders-toolbar">
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <span class="live-pill live-wait" id="orders-live-pill">&#9679; Connecting...</span>
+                        <span style="font-size: 13.5px; color: var(--muted);" id="orders-count-note"></span>
+                    </div>
+                    <button type="button" class="btn-outline btn-sm-link" id="orders-refresh-btn">&#8635; Refresh</button>
+                </div>
+
+                <div class="category-tabs" id="orders-filter-tabs">
+                    <button type="button" class="tab-btn active" data-filter="all">All</button>
+                    <button type="button" class="tab-btn" data-filter="active">Active</button>
+                    <button type="button" class="tab-btn" data-filter="pending">Pending</button>
+                    <button type="button" class="tab-btn" data-filter="completed">Completed</button>
+                    <button type="button" class="tab-btn" data-filter="closed">Cancelled / Rejected</button>
+                </div>
+
+                <div id="orders-error" class="auth-alert auth-alert-error hidden"></div>
+
+                <div id="customer-orders-list">
+                    <div class="empty-state">
+                        <div class="loading-spinner"></div>
+                        <p>Loading your orders...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>VIT Canteen</h3>
+        <p>College Canteen Online Ordering System</p>
+        <p class="footer-note">&copy; 2026 VIT Canteen. All rights reserved. &bull; <a href="vendor/login.html" style="text-decoration:underline; color:#ffb380;">Vendor Portal</a></p>
+    </footer>
+
+    <!-- Supabase JS v2 SDK & Customer Modules -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/orders.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

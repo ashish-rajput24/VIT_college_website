@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="styl.css">
 </head>
 
-<body>
+<body data-page="home" data-root="">
 
     <!-- HEADER -->
     <header>
@@ -24,6 +24,7 @@
         </nav>
 
         <div class="user-actions">
+            <a href="orders.html" class="nav-orders-link">My Orders</a>
             <button id="login-btn" type="button">Login</button>
             <button id="cart-btn" type="button">Cart (0)</button>
         </div>
@@ -34,10 +35,10 @@
 
         <!-- HERO SECTION -->
         <section id="home">
-            <span class="hero-badge">6 Campus Shops &bull; Freshly Prepared</span>
+            <span class="hero-badge">6 Campus Shops &bull; Live Menus</span>
             <h2>Welcome to VIT Canteen</h2>
             <p>
-                Explore all 6 canteen shops, check their live menus, and order your favourite food in seconds.
+                Explore all 6 canteen shops, check live availability, and order your favourite food for Cash on Pickup.
             </p>
             <div class="hero-actions">
                 <a href="#categories" class="btn-primary">Explore Shops</a>
@@ -52,135 +53,18 @@
             </div>
         </section>
 
-        <!-- SHOPS SECTION -->
+        <!-- SHOPS SECTION (loaded dynamically from Supabase) -->
         <section id="categories">
             <h2>Explore Our Shops</h2>
             <p class="section-description">
-                Choose your favourite shop to browse its full menu and add items to your cart.
+                Choose your favourite shop to browse its live menu and add items to your cart.
             </p>
 
             <div class="shop-container" id="shop-list">
-
-                <!-- SHOP 1 -->
-                <article
-                    class="shop-card"
-                    data-search="chatkor chat bhandar pani puri kacchi dabeli bhel shevpuri ragda puri samosa chaat masala puri spdp"
-                >
-                    <a href="shops/shop1.html" class="shop-image-link">
-                        <img src="images/Chatkor Chat Bhandar.jpeg" alt="Chatkor Chat Bhandar">
-                        <span class="shop-number">Shop 1</span>
-                    </a>
-                    <div class="shop-card-body">
-                        <h3>Chatkor Chat Bhandar</h3>
-                        <p class="shop-tagline">Punyachi chav &mdash; Pani Puri, Dabeli, Bhel &amp; Chaat Specials</p>
-                        <div class="shop-meta">
-                            <span class="meta-pill">₹22 &amp; ₹44 Specials</span>
-                            <span class="meta-pill">15 Items</span>
-                        </div>
-                        <a href="shops/shop1.html" class="view-menu-btn">View Menu</a>
-                    </div>
-                </article>
-
-                <!-- SHOP 2 -->
-                <article
-                    class="shop-card"
-                    data-search="fruit and fruity snacks hub juice milkshake thick shake mocktail tea coffee burger shev pav poha fries maggi paratha sandwich roll"
-                >
-                    <a href="shops/shop2.html" class="shop-image-link">
-                        <img src="images/Fruit &amp; Fruity Snacks Hub.jpeg" alt="Fruit &amp; Fruity Snacks Hub">
-                        <span class="shop-number">Shop 2</span>
-                    </a>
-                    <div class="shop-card-body">
-                        <h3>Fruit &amp; Fruity Snacks Hub</h3>
-                        <p class="shop-tagline">Fresh juices, thick shakes, mocktails, Maggi, fries &amp; grilled sandwiches</p>
-                        <div class="shop-meta">
-                            <span class="meta-pill">Snacks &amp; Shakes</span>
-                            <span class="meta-pill">116 Items</span>
-                        </div>
-                        <a href="shops/shop2.html" class="view-menu-btn">View Menu</a>
-                    </div>
-                </article>
-
-                <!-- SHOP 3 -->
-                <article
-                    class="shop-card"
-                    data-search="fruit and milkshakes thick shake mango rose sitafal badam pista cold coffee oreo kitkat dragon kiwi juice sarbat limbu pani kokam fruit plate"
-                >
-                    <a href="shops/shop3.html" class="shop-image-link">
-                        <img src="images/Fruit &amp; Milkshakes.jpeg" alt="Fruit &amp; Milkshakes">
-                        <span class="shop-number">Shop 3</span>
-                    </a>
-                    <div class="shop-card-body">
-                        <h3>Fruit &amp; Milkshakes</h3>
-                        <p class="shop-tagline">Thick fruit milkshakes, fresh juices, cooling sarbats &amp; fruit plates</p>
-                        <div class="shop-meta">
-                            <span class="meta-pill">Juices &amp; Shakes</span>
-                            <span class="meta-pill">33 Items</span>
-                        </div>
-                        <a href="shops/shop3.html" class="view-menu-btn">View Menu</a>
-                    </div>
-                </article>
-
-                <!-- SHOP 4 -->
-                <article
-                    class="shop-card"
-                    data-search="mahajan mess snacks centre tea coffee poha upma vada pav misal pav bhaji dahi vada paratha pulao dal khichdi chapati bhaji rice plate pitla bhakri matki bhel"
-                >
-                    <a href="shops/shop4.html" class="shop-image-link">
-                        <img src="images/Mahajan Mess &amp; snacks Centre.jpeg" alt="Mahajan Mess &amp; Snacks Centre">
-                        <span class="shop-number">Shop 4</span>
-                    </a>
-                    <div class="shop-card-body">
-                        <h3>Mahajan Mess &amp; Snacks Centre</h3>
-                        <p class="shop-tagline">Homestyle breakfast, pav bhaji, parathas, rice bowls &amp; lunch thalis</p>
-                        <div class="shop-meta">
-                            <span class="meta-pill">Mess &amp; Breakfast</span>
-                            <span class="meta-pill">28 Items</span>
-                        </div>
-                        <a href="shops/shop4.html" class="view-menu-btn">View Menu</a>
-                    </div>
-                </article>
-
-                <!-- SHOP 5 -->
-                <article
-                    class="shop-card"
-                    data-search="parth restaurant dining hall dinning south indian dosa uttappa idli chinese manchurian noodles fried rice momos sandwich paneer thali biryani pulao chapati bhakri"
-                >
-                    <a href="shops/shop5.html" class="shop-image-link">
-                        <img src="images/Parth Restaurant &amp; dinning Hall.jpeg" alt="Parth Restaurant &amp; Dining Hall">
-                        <span class="shop-number">Shop 5</span>
-                    </a>
-                    <div class="shop-card-body">
-                        <h3>Parth Restaurant &amp; Dining Hall</h3>
-                        <p class="shop-tagline">South Indian, Chinese, momos, main course, Indian breads &amp; full thalis</p>
-                        <div class="shop-meta">
-                            <span class="meta-pill">Full Restaurant</span>
-                            <span class="meta-pill">102 Items</span>
-                        </div>
-                        <a href="shops/shop5.html" class="view-menu-btn">View Menu</a>
-                    </div>
-                </article>
-
-                <!-- SHOP 6 -->
-                <article
-                    class="shop-card"
-                    data-search="value xpress kannu ki chai adrak masala elaichi filter coffee green tea cold coffee cooler blueberry fizz bun maska toastie samosa poha thalipeeth roll maggie sandwich fries combo"
-                >
-                    <a href="shops/shop6.html" class="shop-image-link">
-                        <img src="images/Value Xpress.jpeg" alt="Value Xpress">
-                        <span class="shop-number">Shop 6</span>
-                    </a>
-                    <div class="shop-card-body">
-                        <h3>Value Xpress</h3>
-                        <p class="shop-tagline">A product of Kannu Ki Chai &mdash; Desi chai, coolers, bun maska, rolls &amp; combos</p>
-                        <div class="shop-meta">
-                            <span class="meta-pill">Chai &amp; Cafe</span>
-                            <span class="meta-pill">66 Items</span>
-                        </div>
-                        <a href="shops/shop6.html" class="view-menu-btn">View Menu</a>
-                    </div>
-                </article>
-
+                <div class="empty-state" style="grid-column: 1 / -1;">
+                    <div class="loading-spinner"></div>
+                    <p>Loading campus shops...</p>
+                </div>
             </div>
 
             <p id="no-shops-msg" class="empty-state hidden">
@@ -195,17 +79,17 @@
                 <div class="step-card">
                     <span class="step-num">1</span>
                     <h3>Pick a Shop</h3>
-                    <p>Browse any of the 6 shops in the VIT Canteen and open its menu.</p>
+                    <p>Browse any of the 6 shops in the VIT Canteen and open its live menu.</p>
                 </div>
                 <div class="step-card">
                     <span class="step-num">2</span>
                     <h3>Add to Cart</h3>
-                    <p>Select dishes (and sizes where available) — your cart stays saved across all shops.</p>
+                    <p>Add dishes from one or multiple shops — your cart creates a separate order per shop automatically.</p>
                 </div>
                 <div class="step-card">
                     <span class="step-num">3</span>
-                    <h3>Collect Your Order</h3>
-                    <p>Place your order to get a pickup token and skip the queue at the counter.</p>
+                    <h3>Pay Cash on Pickup</h3>
+                    <p>Track order status live in My Orders and pay cash at each shop counter when ready.</p>
                 </div>
             </div>
         </section>
@@ -216,9 +100,16 @@
     <footer>
         <h3>VIT Canteen</h3>
         <p>College Canteen Online Ordering System</p>
-        <p class="footer-note">&copy; 2026 VIT Canteen. All rights reserved.</p>
+        <p class="footer-note">&copy; 2026 VIT Canteen. All rights reserved. &bull; <a href="vendor/login.html" style="text-decoration:underline; color:#ffb380;">Vendor Portal</a></p>
     </footer>
 
+    <!-- Supabase JS v2 SDK & Customer Modules -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase-client.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/cart.js"></script>
     <script src="script.js"></script>
 </body>
 
