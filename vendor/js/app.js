@@ -97,9 +97,14 @@
             }
         });
 
-        // Keep session guarded if user signs out in another tab
+        // Keep session guarded and forward password recovery links to login.html
         if (window.vitSupabase) {
             window.vitSupabase.auth.onAuthStateChange((event) => {
+                if (event === "PASSWORD_RECOVERY") {
+                    window.VITRealtime.stop();
+                    window.location.replace("login.html?mode=recovery");
+                    return;
+                }
                 if (event === "SIGNED_OUT") {
                     window.VITRealtime.stop();
                     window.location.replace("login.html?reason=" + encodeURIComponent("Your session has ended. Please sign in again."));
@@ -109,6 +114,13 @@
     }
 
     async function bootstrap() {
+        // Forward any password recovery callback or auth error straight to login.html
+        const callbackState = window.VITAuth.parseAuthCallbackParams();
+        if (callbackState.hasError || callbackState.isRecovery) {
+            window.location.replace("login.html" + window.location.search + window.location.hash);
+            return;
+        }
+
         const bootScreen = document.getElementById("boot-screen");
         const appShell = document.getElementById("app-shell");
 

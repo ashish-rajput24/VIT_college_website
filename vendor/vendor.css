@@ -336,6 +336,11 @@ textarea.form-control {
     text-decoration: underline;
 }
 
+.auth-footer-link {
+    margin-top: 16px;
+    text-align: center;
+}
+
 .auth-note {
     margin-top: 22px;
     padding: 12px 14px;

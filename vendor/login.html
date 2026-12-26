@@ -41,13 +41,14 @@
             </div>
         </section>
 
-        <!-- Login Form Panel -->
+        <!-- Auth Forms Panel -->
         <section class="auth-panel">
-            <h2>Vendor Sign In</h2>
-            <p class="auth-subtitle">Authorized shopkeepers only. Access is verified against your assigned shop in Supabase.</p>
+            <h2 id="auth-heading">Vendor Sign In</h2>
+            <p class="auth-subtitle" id="auth-subtitle">Authorized shopkeepers only. Access is verified against your assigned shop in Supabase.</p>
 
             <div id="login-alert" class="alert alert-error hidden" role="alert"></div>
 
+            <!-- 1. Sign In Form -->
             <form id="vendor-login-form" novalidate>
                 <div class="form-group">
                     <label for="vendor-email">Vendor Email</label>
@@ -72,7 +73,7 @@
                             autocomplete="current-password"
                             required
                         >
-                        <button type="button" class="password-toggle" id="toggle-password-btn">Show</button>
+                        <button type="button" class="password-toggle" data-toggle-target="vendor-password">Show</button>
                     </div>
                 </div>
 
@@ -85,6 +86,80 @@
                     Sign In to Dashboard
                 </button>
             </form>
+
+            <!-- 2. Request Password Reset Form -->
+            <form id="reset-request-form" class="hidden" novalidate>
+                <div class="form-group">
+                    <label for="reset-email">Vendor Email</label>
+                    <input
+                        type="email"
+                        id="reset-email"
+                        class="form-control"
+                        placeholder="shop@example.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="reset-submit-btn">
+                    Send Password Reset Link
+                </button>
+
+                <div class="auth-footer-link">
+                    <button type="button" class="link-btn" id="back-to-login-from-reset">&larr; Back to Sign In</button>
+                </div>
+            </form>
+
+            <!-- 3. Set New Password Form (PASSWORD_RECOVERY) -->
+            <form id="new-password-form" class="hidden" novalidate>
+                <div class="form-group">
+                    <label for="new-password">New Password</label>
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="new-password"
+                            class="form-control"
+                            placeholder="Minimum 8 characters"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                        <button type="button" class="password-toggle" data-toggle-target="new-password">Show</button>
+                    </div>
+                    <span class="helper-text">Use at least 8 characters. Avoid reusing old passwords.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm New Password</label>
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="confirm-password"
+                            class="form-control"
+                            placeholder="Re-enter your new password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                        <button type="button" class="password-toggle" data-toggle-target="confirm-password">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="new-password-submit-btn">
+                    Save New Password
+                </button>
+
+                <div class="auth-footer-link">
+                    <button type="button" class="link-btn" id="cancel-recovery-btn">Cancel &amp; return to Sign In</button>
+                </div>
+            </form>
+
+            <!-- 4. Recovery Success Action -->
+            <div id="recovery-success-actions" class="hidden">
+                <button type="button" class="btn btn-primary btn-block" id="continue-dashboard-btn">
+                    Continue to Vendor Dashboard
+                </button>
+            </div>
 
             <div class="auth-note">
                 <strong>Security notice:</strong> Vendor accounts are created and assigned exclusively by the VIT Canteen administrator. Customer and unassigned accounts are blocked from signing in here.
@@ -104,13 +179,34 @@
         (function () {
             "use strict";
 
-            const form = document.getElementById("vendor-login-form");
+            const heading = document.getElementById("auth-heading");
+            const subtitle = document.getElementById("auth-subtitle");
+            const alertBox = document.getElementById("login-alert");
+
+            const loginForm = document.getElementById("vendor-login-form");
             const emailInput = document.getElementById("vendor-email");
             const passwordInput = document.getElementById("vendor-password");
-            const toggleBtn = document.getElementById("toggle-password-btn");
             const forgotBtn = document.getElementById("forgot-password-btn");
-            const submitBtn = document.getElementById("login-submit-btn");
-            const alertBox = document.getElementById("login-alert");
+            const loginSubmitBtn = document.getElementById("login-submit-btn");
+
+            const resetForm = document.getElementById("reset-request-form");
+            const resetEmailInput = document.getElementById("reset-email");
+            const resetSubmitBtn = document.getElementById("reset-submit-btn");
+            const backToLoginBtn = document.getElementById("back-to-login-from-reset");
+
+            const newPasswordForm = document.getElementById("new-password-form");
+            const newPasswordInput = document.getElementById("new-password");
+            const confirmPasswordInput = document.getElementById("confirm-password");
+            const newPasswordSubmitBtn = document.getElementById("new-password-submit-btn");
+            const cancelRecoveryBtn = document.getElementById("cancel-recovery-btn");
+
+            const recoverySuccessActions = document.getElementById("recovery-success-actions");
+            const continueDashboardBtn = document.getElementById("continue-dashboard-btn");
+
+            // Capture URL auth state synchronously BEFORE Supabase cleans the hash
+            const callbackState = window.VITAuth.parseAuthCallbackParams();
+            let inRecoveryMode = callbackState.isRecovery;
+            let recoveryCompleted = false;
 
             function showAlert(message, type) {
                 alertBox.className = `alert alert-${type || "error"}`;
@@ -123,44 +219,89 @@
                 alertBox.textContent = "";
             }
 
-            function setLoading(isLoading) {
-                submitBtn.disabled = isLoading;
-                emailInput.disabled = isLoading;
-                passwordInput.disabled = isLoading;
-                submitBtn.innerHTML = isLoading
-                    ? '<span class="spinner spinner-sm"></span> Verifying access...'
-                    : "Sign In to Dashboard";
+            function setMode(mode) {
+                loginForm.classList.toggle("hidden", mode !== "login");
+                resetForm.classList.toggle("hidden", mode !== "request-reset");
+                newPasswordForm.classList.toggle("hidden", mode !== "recovery");
+                recoverySuccessActions.classList.toggle("hidden", mode !== "recovery-success");
+
+                if (mode === "login") {
+                    heading.textContent = "Vendor Sign In";
+                    subtitle.textContent = "Authorized shopkeepers only. Access is verified against your assigned shop in Supabase.";
+                } else if (mode === "request-reset") {
+                    heading.textContent = "Reset Password";
+                    subtitle.textContent = "Enter your vendor email and we will send a fresh single-use password reset link.";
+                } else if (mode === "recovery") {
+                    heading.textContent = "Set New Password";
+                    subtitle.textContent = "Your reset link has been verified. Choose a strong new password for your account.";
+                } else if (mode === "recovery-success") {
+                    heading.textContent = "Password Updated";
+                    subtitle.textContent = "Your new password is saved and ready to use.";
+                }
             }
 
-            // Show redirect message if redirected from dashboard
-            const params = new URLSearchParams(window.location.search);
-            const reason = params.get("reason");
-            if (reason) {
-                showAlert(reason, "info");
+            function setButtonLoading(btn, inputs, isLoading, loadingText, idleText) {
+                btn.disabled = isLoading;
+                inputs.forEach((inp) => { inp.disabled = isLoading; });
+                btn.innerHTML = isLoading
+                    ? `<span class="spinner spinner-sm"></span> ${loadingText}`
+                    : idleText;
             }
 
-            toggleBtn.addEventListener("click", () => {
-                const isHidden = passwordInput.type === "password";
-                passwordInput.type = isHidden ? "text" : "password";
-                toggleBtn.textContent = isHidden ? "Hide" : "Show";
+            // Generic Show / Hide toggles for all password fields
+            document.querySelectorAll("[data-toggle-target]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const target = document.getElementById(btn.dataset.toggleTarget);
+                    if (!target) return;
+                    const isHidden = target.type === "password";
+                    target.type = isHidden ? "text" : "password";
+                    btn.textContent = isHidden ? "Hide" : "Show";
+                });
             });
 
-            forgotBtn.addEventListener("click", async () => {
+            // Navigation between Login and Request Reset forms
+            forgotBtn.addEventListener("click", () => {
                 hideAlert();
-                forgotBtn.disabled = true;
-                const result = await window.VITAuth.sendPasswordReset(emailInput.value);
-                forgotBtn.disabled = false;
-                showAlert(result.message, result.ok ? "success" : "error");
+                if (emailInput.value.trim()) {
+                    resetEmailInput.value = emailInput.value.trim();
+                }
+                setMode("request-reset");
+                resetEmailInput.focus();
             });
 
-            form.addEventListener("submit", async (e) => {
+            backToLoginBtn.addEventListener("click", () => {
+                hideAlert();
+                if (resetEmailInput.value.trim() && !emailInput.value.trim()) {
+                    emailInput.value = resetEmailInput.value.trim();
+                }
+                setMode("login");
+                emailInput.focus();
+            });
+
+            cancelRecoveryBtn.addEventListener("click", async () => {
+                inRecoveryMode = false;
+                hideAlert();
+                if (window.vitSupabase) {
+                    await window.vitSupabase.auth.signOut().catch(() => {});
+                }
+                window.VITAuth.clearAuthUrlParams();
+                setMode("login");
+                showAlert("Password reset cancelled. You can sign in or request a new reset link.", "info");
+            });
+
+            continueDashboardBtn.addEventListener("click", () => {
+                window.location.replace("index.html");
+            });
+
+            // 1. Vendor Sign In Submit
+            loginForm.addEventListener("submit", async (e) => {
                 e.preventDefault();
                 hideAlert();
-                setLoading(true);
+                setButtonLoading(loginSubmitBtn, [emailInput, passwordInput], true, "Verifying access...", "Sign In to Dashboard");
 
                 const result = await window.VITAuth.signInVendor(emailInput.value, passwordInput.value);
                 if (!result.ok) {
-                    setLoading(false);
+                    setButtonLoading(loginSubmitBtn, [emailInput, passwordInput], false, "Verifying access...", "Sign In to Dashboard");
                     showAlert(result.message, "error");
                     return;
                 }
@@ -169,22 +310,156 @@
                 window.location.replace("index.html");
             });
 
-            // Auto-redirect if an authorized vendor session already exists
+            // 2. Request New Password Reset Link Submit
+            resetForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                hideAlert();
+                setButtonLoading(resetSubmitBtn, [resetEmailInput], true, "Sending link...", "Send Password Reset Link");
+
+                const result = await window.VITAuth.sendPasswordReset(resetEmailInput.value);
+                setButtonLoading(resetSubmitBtn, [resetEmailInput], false, "Sending link...", "Send Password Reset Link");
+                showAlert(result.message, result.ok ? "success" : "error");
+            });
+
+            // 3. Save New Password Submit (uses supabase.auth.updateUser)
+            newPasswordForm.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                hideAlert();
+
+                const nextPassword = newPasswordInput.value;
+                const confirmPassword = confirmPasswordInput.value;
+
+                if (!nextPassword || !confirmPassword) {
+                    showAlert("Please enter and confirm your new password.", "error");
+                    return;
+                }
+                if (nextPassword.length < 8) {
+                    showAlert("New password must be at least 8 characters long.", "error");
+                    newPasswordInput.focus();
+                    return;
+                }
+                if (nextPassword !== confirmPassword) {
+                    showAlert("Passwords do not match. Please re-enter both fields.", "error");
+                    confirmPasswordInput.focus();
+                    return;
+                }
+
+                setButtonLoading(
+                    newPasswordSubmitBtn,
+                    [newPasswordInput, confirmPasswordInput],
+                    true,
+                    "Saving password...",
+                    "Save New Password"
+                );
+
+                const result = await window.VITAuth.updatePassword(nextPassword);
+                setButtonLoading(
+                    newPasswordSubmitBtn,
+                    [newPasswordInput, confirmPasswordInput],
+                    false,
+                    "Saving password...",
+                    "Save New Password"
+                );
+
+                if (!result.ok) {
+                    showAlert(result.message, "error");
+                    return;
+                }
+
+                recoveryCompleted = true;
+                inRecoveryMode = false;
+                newPasswordInput.value = "";
+                confirmPasswordInput.value = "";
+                window.VITAuth.clearAuthUrlParams();
+
+                // Verify whether this user is an authorized vendor before offering dashboard access
+                const access = await window.VITAuth.verifyVendorAccess();
+                if (access.ok) {
+                    setMode("recovery-success");
+                    showAlert(`Password updated successfully! You can now enter the ${access.shop.name} dashboard.`, "success");
+                } else {
+                    if (window.vitSupabase) {
+                        await window.vitSupabase.auth.signOut().catch(() => {});
+                    }
+                    setMode("login");
+                    showAlert(`Password updated successfully. ${access.message}`, "info");
+                }
+            });
+
+            function enterRecoveryMode() {
+                inRecoveryMode = true;
+                hideAlert();
+                setMode("recovery");
+                window.VITAuth.clearAuthUrlParams();
+                newPasswordInput.focus();
+            }
+
+            // Show redirect message if sent from dashboard
+            const reason = new URLSearchParams(window.location.search).get("reason");
+            if (callbackState.hasError) {
+                window.VITAuth.clearAuthUrlParams();
+                setMode("request-reset");
+                showAlert(callbackState.friendlyError, "error");
+                resetEmailInput.focus();
+            } else if (reason && !inRecoveryMode) {
+                showAlert(reason, "info");
+            }
+
+            // Register auth listener FIRST so PASSWORD_RECOVERY is never missed
+            if (window.vitSupabase) {
+                window.vitSupabase.auth.onAuthStateChange((event, session) => {
+                    if (event === "PASSWORD_RECOVERY" && !recoveryCompleted) {
+                        enterRecoveryMode();
+                    } else if (event === "SIGNED_OUT" && inRecoveryMode && !recoveryCompleted) {
+                        inRecoveryMode = false;
+                        setMode("request-reset");
+                        showAlert("Your password recovery session expired. Please request a new reset link.", "error");
+                    }
+                });
+            }
+
+            // Initial session check (never auto-redirects during recovery or error states)
             (async () => {
                 if (!window.vitSupabase) {
                     showAlert("Supabase client could not load. Please check your internet connection.", "error");
                     return;
                 }
-                const { data } = await window.vitSupabase.auth.getSession();
+
+                // If URL had an error (e.g. otp_expired), stay on request-reset form
+                if (callbackState.hasError) {
+                    return;
+                }
+
+                // Wait for Supabase to resolve session (including implicit hash / PKCE code exchange)
+                const { data, error } = await window.vitSupabase.auth.getSession();
+
+                if (inRecoveryMode) {
+                    if (error || !data || !data.session) {
+                        inRecoveryMode = false;
+                        window.VITAuth.clearAuthUrlParams();
+                        setMode("request-reset");
+                        showAlert("This password reset link is invalid, expired, or has already been used. Please request a new reset link below.", "error");
+                        resetEmailInput.focus();
+                        return;
+                    }
+                    enterRecoveryMode();
+                    return;
+                }
+
                 if (!data || !data.session) return;
 
-                setLoading(true);
+                setButtonLoading(loginSubmitBtn, [emailInput, passwordInput], true, "Verifying access...", "Sign In to Dashboard");
                 const check = await window.VITAuth.verifyVendorAccess();
+                // Double-check recovery mode wasn't triggered while awaiting verifyVendorAccess
+                if (inRecoveryMode) {
+                    setButtonLoading(loginSubmitBtn, [emailInput, passwordInput], false, "Verifying access...", "Sign In to Dashboard");
+                    return;
+                }
                 if (check.ok) {
                     window.location.replace("index.html");
                 } else {
                     await window.vitSupabase.auth.signOut();
-                    setLoading(false);
+                    setButtonLoading(loginSubmitBtn, [emailInput, passwordInput], false, "Verifying access...", "Sign In to Dashboard");
                     if (check.code !== "unauthenticated") {
                         showAlert(check.message, "error");
                     }

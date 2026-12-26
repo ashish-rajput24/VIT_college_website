@@ -116,20 +116,122 @@
         return verification;
     }
 
+    function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function getVendorLoginUrl() {
+        const url = new URL("login.html", window.location.href);
+        url.search = "";
+        url.hash = "";
+        return url.toString();
+    }
+
+    function parseAuthCallbackParams() {
+        const hashRaw = window.location.hash.startsWith("#")
+            ? window.location.hash.slice(1)
+            : window.location.hash;
+        const hashParams = new URLSearchParams(hashRaw);
+        const searchParams = new URLSearchParams(window.location.search);
+
+        const get = (key) => hashParams.get(key) || searchParams.get(key) || "";
+
+        const error = get("error");
+        const errorCode = get("error_code");
+        const errorDescription = get("error_description");
+        const type = get("type");
+        const mode = searchParams.get("mode") || "";
+        const code = searchParams.get("code") || "";
+        const hasAccessToken = hashParams.has("access_token");
+
+        const hasError = Boolean(error || errorCode || errorDescription);
+        const isRecovery = !hasError && (
+            type === "recovery" ||
+            mode === "recovery" ||
+            (Boolean(code) && type !== "signup")
+        );
+
+        let friendlyError = "";
+        if (hasError) {
+            if (errorCode === "otp_expired") {
+                friendlyError = "This password reset link has expired or has already been used. Please request a new reset link below.";
+            } else if (errorCode === "flow_state_expired" || errorCode === "flow_state_not_found") {
+                friendlyError = "This password reset link was opened in a different browser or has expired. Please request a new reset link below.";
+            } else if (error === "access_denied") {
+                friendlyError = errorDescription
+                    ? `${errorDescription}. Please request a new reset link below.`
+                    : "This password reset link is invalid or has expired. Please request a new reset link below.";
+            } else {
+                friendlyError = errorDescription
+                    ? `${errorDescription}. Please request a new reset link below.`
+                    : "Could not verify the password reset link. Please request a new reset link below.";
+            }
+        }
+
+        return {
+            error,
+            errorCode,
+            errorDescription,
+            friendlyError,
+            hasError,
+            type,
+            mode,
+            code,
+            hasAccessToken,
+            isRecovery
+        };
+    }
+
+    function clearAuthUrlParams() {
+        try {
+            const cleanUrl = getVendorLoginUrl();
+            window.history.replaceState({}, document.title, cleanUrl);
+        } catch {
+            // Ignore history restrictions
+        }
+    }
+
     async function sendPasswordReset(email) {
         if (!sb) {
             return { ok: false, message: "Supabase client failed to initialize." };
         }
         const cleanEmail = (email || "").trim().toLowerCase();
         if (!cleanEmail) {
-            return { ok: false, message: "Enter your vendor email address first, then click Forgot Password." };
+            return { ok: false, message: "Please enter your vendor email address." };
         }
-        const redirectTo = window.location.href.split("#")[0].split("?")[0];
+        if (!isValidEmail(cleanEmail)) {
+            return { ok: false, message: "Please enter a valid email address." };
+        }
+        const redirectTo = getVendorLoginUrl();
         const { error } = await sb.auth.resetPasswordForEmail(cleanEmail, { redirectTo });
         if (error) {
             return { ok: false, message: error.message || "Could not send password reset email." };
         }
-        return { ok: true, message: `Password reset link sent to ${cleanEmail}. Check your inbox.` };
+        return {
+            ok: true,
+            message: `If an account exists for ${cleanEmail}, a password reset link has been sent. Please open the newest email link.`
+        };
+    }
+
+    async function updatePassword(newPassword) {
+        if (!sb) {
+            return { ok: false, message: "Supabase client failed to initialize." };
+        }
+        if (typeof newPassword !== "string" || newPassword.length < 8) {
+            return { ok: false, message: "Password must be at least 8 characters long." };
+        }
+        if (newPassword.length > 128) {
+            return { ok: false, message: "Password must be 128 characters or fewer." };
+        }
+
+        const { data, error } = await sb.auth.updateUser({ password: newPassword });
+        if (error) {
+            return { ok: false, message: error.message || "Could not update your password. Your recovery link may have expired." };
+        }
+        if (!data || !data.user) {
+            return { ok: false, message: "Password update did not return a user session." };
+        }
+        return { ok: true, user: data.user, message: "Your password has been updated successfully." };
     }
 
     async function signOutVendor(reasonMessage) {
@@ -154,6 +256,10 @@
         verifyVendorAccess,
         signInVendor,
         sendPasswordReset,
-        signOutVendor
+        updatePassword,
+        signOutVendor,
+        getVendorLoginUrl,
+        parseAuthCallbackParams,
+        clearAuthUrlParams
     };
 })();
