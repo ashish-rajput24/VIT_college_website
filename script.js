@@ -783,6 +783,8 @@
         const isVX = shop.slug === cfg.VALUE_XPRESS_SLUG;
         const availCount = products.filter((p) => p.is_available).length;
 
+        const hasMenuPhotos = Boolean(cfg.MENU_PHOTOS && Array.isArray(cfg.MENU_PHOTOS[slug]) && cfg.MENU_PHOTOS[slug].length > 0);
+
         // Render hero
         if (heroEl) {
             const heroImg = U.resolveAssetPath(shop.image_url, "../");
@@ -803,7 +805,7 @@
                         </div>
                         <div class="shop-hero-actions">
                             <a href="#menu" class="btn-primary">Browse Menu</a>
-                            <a href="#menu-photo" class="btn-outline">View Menu Card Photo</a>
+                            ${hasMenuPhotos ? `<a href="#menu-photo" class="btn-outline">View Menu Card Photo</a>` : ""}
                         </div>
                     </div>
                 </div>

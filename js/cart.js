@@ -233,7 +233,7 @@
                 <div class="cart-empty">
                     <p style="font-size: 34px; margin-bottom: 8px;">&#128722;</p>
                     <p><strong>Your cart is empty</strong></p>
-                    <p style="font-size: 13px; margin-top: 4px;">Pick items from any of the 6 shops to get started.</p>
+                    <p style="font-size: 13px; margin-top: 4px;">Pick items from any active shop to get started.</p>
                 </div>
             `;
             totalEl.textContent = "₹0";
